@@ -1,0 +1,1628 @@
+
+/* =========================================================
+   RENTOCAR — PREMIUM CAR DETAILS
+   Luxury white / warm ivory / amber design
+   Desktop | Tablet | Mobile
+========================================================= */
+
+.car-detail-page {
+  --ink: #17181c;
+  --ink-soft: #62636b;
+  --ink-muted: #92939a;
+
+  --amber: #f4791e;
+  --amber-dark: #d9600a;
+  --amber-pale: #fff2e8;
+
+  --surface: #ffffff;
+  --base: #f7f5f0;
+  --line: rgba(23, 24, 28, .09);
+  --line-strong: rgba(23, 24, 28, .15);
+
+  --shadow-sm: 0 5px 18px rgba(23, 24, 28, .045);
+  --shadow-md: 0 12px 32px rgba(23, 24, 28, .075);
+  --shadow-lg: 0 22px 55px rgba(23, 24, 28, .11);
+
+  width: 100%;
+  max-width: 1360px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 30px 28px 85px;
+
+  color: var(--ink);
+  font-family: "Times New Roman", Times, serif;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+.car-detail-page *,
+.car-detail-page *::before,
+.car-detail-page *::after {
+  box-sizing: border-box;
+}
+
+.car-detail-page h1,
+.car-detail-page h2,
+.car-detail-page h3,
+.car-detail-page p {
+  font-family: "Times New Roman", Times, serif;
+}
+
+.car-detail-page button,
+.car-detail-page input,
+.car-detail-page select {
+  font-family: inherit;
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.car-detail-loading {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 13px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.car-detail-loading h2,
+.car-detail-loading h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.car-detail-loading p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+.car-loading-spinner {
+  width: 43px;
+  height: 43px;
+  border: 3px solid #f0e6dc;
+  border-top-color: var(--amber);
+  border-radius: 50%;
+  animation: carSpin .8s linear infinite;
+}
+
+@keyframes carSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.car-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 20px;
+  padding: 10px 15px;
+
+  border: 1px solid var(--line);
+  border-radius: 9px;
+
+  background: var(--surface);
+  color: var(--ink-soft);
+
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: .22s ease;
+}
+
+.car-detail-back:hover {
+  color: var(--amber-dark);
+  border-color: rgba(244, 121, 30, .35);
+  background: var(--amber-pale);
+  transform: translateX(-3px);
+}
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.car-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(350px, .85fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.car-detail-left {
+  min-width: 0;
+}
+
+/* =========================================================
+   CAR IMAGE GALLERY
+========================================================= */
+
+.car-detail-gallery {
+  width: 100%;
+  min-width: 0;
+}
+
+.car-detail-main-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+
+  border-radius: 19px;
+  background: #ecebe8;
+
+  box-shadow: var(--shadow-md);
+}
+
+.car-detail-main-image::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 0, 0, .12)
+  );
+}
+
+.car-detail-main-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: transform .65s cubic-bezier(.2, .7, .2, 1);
+}
+
+.car-detail-main-image:hover img {
+  transform: scale(1.025);
+}
+
+.no-car-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  color: var(--ink-muted);
+  font-size: 16px;
+}
+
+/* =========================================================
+   GALLERY NAVIGATION
+========================================================= */
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 50%;
+
+  background: rgba(20, 20, 20, .55);
+  backdrop-filter: blur(12px);
+
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 29px;
+  line-height: 1;
+
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: .22s ease;
+}
+
+.gallery-arrow:hover {
+  background: var(--amber);
+  color: var(--ink);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.gallery-arrow.left {
+  left: 18px;
+}
+
+.gallery-arrow.right {
+  right: 18px;
+}
+
+.gallery-counter {
+  position: absolute;
+  z-index: 4;
+  right: 18px;
+  bottom: 17px;
+
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 30px;
+
+  background: rgba(15, 15, 15, .65);
+  backdrop-filter: blur(10px);
+
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+/* =========================================================
+   THUMBNAILS
+========================================================= */
+
+.car-name-thumbs {
+  display: flex;
+  gap: 10px;
+
+  width: 100%;
+  margin-top: 13px;
+  padding: 2px 1px 8px;
+
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d5d0ca transparent;
+}
+
+.car-name-thumbs::-webkit-scrollbar {
+  height: 5px;
+}
+
+.car-name-thumbs::-webkit-scrollbar-thumb {
+  background: #d5d0ca;
+  border-radius: 10px;
+}
+
+.car-name-thumbs .thumb {
+  position: relative;
+
+  width: 82px;
+  height: 61px;
+  flex: 0 0 auto;
+
+  padding: 0;
+  overflow: hidden;
+
+  border: 2px solid transparent;
+  border-radius: 10px;
+
+  background: #eee;
+  opacity: .68;
+
+  cursor: pointer;
+  transition: .22s ease;
+}
+
+.car-name-thumbs .thumb:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.car-name-thumbs .thumb.active {
+  opacity: 1;
+  border-color: var(--amber);
+  box-shadow: 0 3px 12px rgba(244, 121, 30, .18);
+}
+
+.car-name-thumbs .thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================================================
+   CAR INFORMATION
+========================================================= */
+
+.car-detail-info {
+  padding: 23px 2px 0;
+}
+
+.car-detail-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.car-detail-title-row h1 {
+  margin: 0;
+
+  color: var(--ink);
+  font-size: clamp(27px, 3vw, 39px);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -.8px;
+}
+
+.car-detail-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin: 12px 0 0;
+
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.car-detail-meta span {
+  color: var(--ink-soft);
+}
+
+.car-detail-meta span:nth-child(even) {
+  color: #c1bcb6;
+}
+
+.car-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 12px;
+  padding: 8px 12px;
+
+  border: 1px solid rgba(244, 121, 30, .13);
+  border-radius: 8px;
+
+  background: var(--amber-pale);
+  color: var(--amber-dark);
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   RATING
+========================================================= */
+
+.car-detail-rating-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 112px;
+  padding: 11px 13px;
+
+  border: 1px solid var(--line);
+  border-radius: 12px;
+
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.rating-star {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--amber);
+
+  font-size: 18px;
+}
+
+.car-detail-rating-box strong {
+  display: block;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.car-detail-rating-box span {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.car-detail-description {
+  margin-top: 21px;
+}
+
+.car-detail-description p {
+  margin: 0;
+
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* =========================================================
+   FEATURES
+========================================================= */
+
+.car-detail-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin-top: 19px;
+}
+
+.feature-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 9px 13px;
+
+  border: 1px solid var(--line);
+  border-radius: 30px;
+
+  background: #fff;
+  color: var(--ink-soft);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: .2s ease;
+}
+
+.feature-chip:hover {
+  border-color: rgba(244, 121, 30, .4);
+  background: var(--amber-pale);
+  color: var(--amber-dark);
+}
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.section-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+
+  color: var(--amber-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.section-heading h2 {
+  margin: 0;
+
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -.45px;
+}
+
+.photo-count {
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: var(--base);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   SPECIFICATION SECTIONS
+========================================================= */
+
+.car-spec-section {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.car-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.spec-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+  min-height: 86px;
+  padding: 14px;
+
+  border: 1px solid var(--line);
+  border-radius: 13px;
+
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+
+  transition: .22s ease;
+}
+
+.spec-item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(244, 121, 30, .3);
+  box-shadow: var(--shadow-md);
+}
+
+.spec-item > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+
+  border-radius: 10px;
+  background: var(--amber-pale);
+  font-size: 19px;
+}
+
+.spec-item small {
+  display: block;
+  margin-bottom: 5px;
+
+  color: var(--ink-muted);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+}
+
+.spec-item strong {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   PACKAGE CARDS IN LEFT SECTION
+========================================================= */
+
+.car-spec-grid .panel-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  min-width: 0;
+  min-height: 82px;
+  padding: 15px;
+
+  border: 1px solid var(--line);
+  border-radius: 12px;
+
+  background: #fff;
+  text-align: left;
+
+  cursor: pointer;
+  transition: .22s ease;
+}
+
+.car-spec-grid .panel-option:hover {
+  border-color: rgba(244, 121, 30, .45);
+  background: #fffaf5;
+  transform: translateY(-2px);
+}
+
+.car-spec-grid .panel-option.selected {
+  border-color: var(--amber);
+  background: var(--amber-pale);
+  box-shadow: 0 5px 16px rgba(244, 121, 30, .1);
+}
+
+.panel-option-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.panel-option-text strong {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 800;
+}
+
+.panel-option-text p {
+  margin: 5px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.panel-option-price {
+  flex: 0 0 auto;
+  color: var(--amber-dark);
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   BOOKING PANEL
+========================================================= */
+
+.car-detail-panel {
+  position: sticky;
+  top: 95px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  min-width: 0;
+}
+
+/* =========================================================
+   TRIP CARD
+========================================================= */
+
+.trip-card {
+  padding: 22px;
+
+  border: 1px solid var(--line);
+  border-radius: 17px;
+
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.trip-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--line);
+}
+
+.trip-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+
+  color: var(--amber-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.trip-card-header h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.edit-badge {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+
+  border: 1px solid rgba(244, 121, 30, .18);
+  border-radius: 30px;
+
+  background: var(--amber-pale);
+  color: var(--amber-dark);
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   DATE / TIME INPUTS
+========================================================= */
+
+.date-time-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 19px 0;
+}
+
+.date-time-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 41px;
+  height: 41px;
+  flex: 0 0 auto;
+
+  border: 1px solid rgba(244, 121, 30, .15);
+  border-radius: 11px;
+
+  background: var(--amber-pale);
+  font-size: 18px;
+}
+
+.date-time-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.date-time-content > span {
+  display: block;
+  margin-bottom: 9px;
+
+  color: var(--ink-soft);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+.date-time-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 115px;
+  gap: 9px;
+}
+
+.date-time-inputs input,
+.date-time-inputs select {
+  width: 100%;
+  min-width: 0;
+  height: 47px;
+
+  padding: 0 10px;
+
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  outline: none;
+
+  background: #faf9f6;
+  color: var(--ink);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.date-time-inputs input:hover,
+.date-time-inputs select:hover {
+  border-color: var(--amber);
+  background: #fff;
+}
+
+.date-time-inputs input:focus,
+.date-time-inputs select:focus {
+  border-color: var(--amber);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(244, 121, 30, .12);
+}
+
+/* =========================================================
+   RETURN DIVIDER
+========================================================= */
+
+.trip-divider {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  color: var(--amber-dark);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.trip-divider span {
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+
+/* =========================================================
+   PICKUP LOCATION
+========================================================= */
+
+.trip-location {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 3px;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--line);
+}
+
+.trip-location > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+
+  border-radius: 10px;
+  background: var(--amber-pale);
+  font-size: 17px;
+}
+
+.trip-location small {
+  display: block;
+  margin-bottom: 5px;
+
+  color: var(--ink-muted);
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+.trip-location strong {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   BOOKING ERROR
+========================================================= */
+
+.booking-date-error {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+
+  border: 1px solid rgba(220, 38, 38, .15);
+  border-radius: 9px;
+
+  background: #fff1f1;
+  color: #b42318;
+
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+/* =========================================================
+   RENTAL OPTION CARD
+========================================================= */
+
+.panel-card {
+  padding: 21px;
+
+  border: 1px solid var(--line);
+  border-radius: 16px;
+
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel-row-header {
+  margin-bottom: 12px;
+}
+
+.panel-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.panel-price {
+  color: var(--amber-dark);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   DAILY / HOURLY OPTIONS
+========================================================= */
+
+.panel-card > .panel-option {
+  min-height: 49px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.panel-option label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  color: var(--ink-soft);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.panel-option input[type="radio"] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--amber-dark);
+  cursor: pointer;
+}
+
+.panel-option input:disabled {
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   PACKAGE SELECT
+========================================================= */
+
+.panel-card .field {
+  margin-top: 15px;
+}
+
+.panel-card .field label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+.panel-card .field select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+
+  padding: 0 13px;
+
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  outline: none;
+
+  background: #faf9f6;
+  color: var(--ink);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.panel-card .field select:focus {
+  border-color: var(--amber);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(244, 121, 30, .12);
+}
+
+/* =========================================================
+   PANEL DESCRIPTION / LINKS
+========================================================= */
+
+.panel-subtext {
+  margin: 12px 0 0;
+
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.panel-link {
+  display: inline-flex;
+  margin-top: 13px;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+
+  color: var(--amber-dark);
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.panel-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.panel-footnote {
+  margin: 15px 0 0;
+  padding: 12px 0 0;
+
+  border-top: 1px solid var(--line);
+
+  color: var(--amber-dark);
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 700;
+}
+
+/* =========================================================
+   PRICE SUMMARY
+========================================================= */
+
+.panel-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 16px 18px;
+
+  border: 1px solid var(--line);
+  border-radius: 13px;
+
+  background: var(--base);
+}
+
+.panel-total div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.panel-total span {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.panel-total small {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.panel-total strong {
+  color: var(--amber-dark);
+  font-size: 23px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   BOOK BUTTON
+========================================================= */
+
+.panel-book-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  width: 100%;
+  min-height: 57px;
+  padding: 13px 20px;
+
+  border: 1px solid var(--amber);
+  border-radius: 11px;
+
+  background: linear-gradient(135deg, #ff963f, var(--amber));
+  color: #17181c;
+
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: .1px;
+
+  cursor: pointer;
+
+  box-shadow: 0 9px 22px rgba(217, 96, 10, .22);
+  transition: .25s ease;
+}
+
+.panel-book-btn span {
+  font-family: Arial, sans-serif;
+  font-size: 21px;
+  transition: transform .22s ease;
+}
+
+.panel-book-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--amber-dark);
+  background: var(--amber-dark);
+  color: #fff;
+  box-shadow: 0 13px 28px rgba(217, 96, 10, .28);
+}
+
+.panel-book-btn:hover:not(:disabled) span {
+  transform: translateX(4px);
+}
+
+.panel-book-btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.secure-booking {
+  margin: -5px 0 0;
+  text-align: center;
+
+  color: var(--ink-muted);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   SEO CONTENT
+========================================================= */
+
+.car-seo-content {
+  margin-top: 55px;
+  padding: 30px;
+
+  border: 1px solid var(--line);
+  border-radius: 17px;
+
+  background: linear-gradient(135deg, #faf8f3, #fff);
+}
+
+.car-seo-content h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.car-seo-content p {
+  max-width: 950px;
+  margin: 14px 0 0;
+
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.car-seo-content strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* =========================================================
+   NOT FOUND
+========================================================= */
+
+.car-not-found {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  min-height: 60vh;
+  padding: 25px;
+  text-align: center;
+}
+
+.car-not-found h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 36px;
+}
+
+.car-not-found p {
+  max-width: 500px;
+  margin: 12px 0 22px;
+
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.car-not-found button {
+  min-height: 48px;
+  padding: 0 25px;
+
+  border: 0;
+  border-radius: 9px;
+
+  background: var(--amber);
+  color: var(--ink);
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.car-not-found button:hover {
+  background: var(--amber-dark);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   LAPTOP / TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+  .car-detail-page {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .car-detail-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, .9fr);
+    gap: 22px;
+  }
+
+  .car-spec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   TABLET / MOBILE
+========================================================= */
+
+@media (max-width: 800px) {
+  .car-detail-page {
+    padding: 18px 16px 55px;
+  }
+
+  .car-detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+  }
+
+  .car-detail-panel {
+    position: static;
+  }
+
+  .car-detail-main-image {
+    aspect-ratio: 16 / 10;
+    border-radius: 15px;
+  }
+
+  .car-detail-info {
+    padding-top: 20px;
+  }
+
+  .car-detail-title-row h1 {
+    font-size: 30px;
+  }
+
+  .car-detail-panel {
+    gap: 13px;
+  }
+
+  .trip-card,
+  .panel-card {
+    border-radius: 15px;
+  }
+
+  .car-seo-content {
+    margin-top: 35px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 540px) {
+  .car-detail-page {
+    padding: 14px 13px 45px;
+  }
+
+  .car-detail-back {
+    margin-bottom: 14px;
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+
+  .car-detail-main-image {
+    aspect-ratio: 4 / 3;
+    border-radius: 13px;
+  }
+
+  .gallery-arrow {
+    width: 37px;
+    height: 37px;
+    font-size: 24px;
+  }
+
+  .gallery-arrow.left {
+    left: 11px;
+  }
+
+  .gallery-arrow.right {
+    right: 11px;
+  }
+
+  .gallery-counter {
+    right: 11px;
+    bottom: 11px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .car-name-thumbs {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .car-name-thumbs .thumb {
+    width: 65px;
+    height: 49px;
+  }
+
+  .car-detail-info {
+    padding-top: 18px;
+  }
+
+  .car-detail-title-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .car-detail-title-row h1 {
+    font-size: 26px;
+    letter-spacing: -.5px;
+  }
+
+  .car-detail-rating-box {
+    min-width: auto;
+    padding: 8px 10px;
+  }
+
+  .rating-star {
+    width: 30px;
+    height: 30px;
+  }
+
+  .car-detail-meta {
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .car-location {
+    font-size: 12px;
+  }
+
+  .car-detail-description p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .feature-chip {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .car-spec-section {
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+
+  .section-heading h2 {
+    font-size: 22px;
+  }
+
+  .car-spec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .spec-item {
+    min-height: 72px;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .spec-item > span {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .spec-item small {
+    font-size: 9px;
+  }
+
+  .spec-item strong {
+    font-size: 13px;
+  }
+
+  .car-spec-grid .panel-option {
+    min-height: 76px;
+    padding: 11px;
+    gap: 8px;
+  }
+
+  .panel-option-text strong {
+    font-size: 12px;
+  }
+
+  .panel-option-text p {
+    font-size: 11px;
+  }
+
+  .panel-option-price {
+    font-size: 13px;
+  }
+
+  .trip-card {
+    padding: 16px;
+  }
+
+  .trip-card-header h3 {
+    font-size: 19px;
+  }
+
+  .date-time-row {
+    gap: 9px;
+    padding: 15px 0;
+  }
+
+  .date-time-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 15px;
+  }
+
+  .date-time-inputs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .date-time-inputs input,
+  .date-time-inputs select {
+    height: 45px;
+    font-size: 13px;
+  }
+
+  .panel-card {
+    padding: 16px;
+  }
+
+  .panel-card h3 {
+    font-size: 17px;
+  }
+
+  .panel-total {
+    padding: 14px;
+  }
+
+  .panel-total strong {
+    font-size: 21px;
+  }
+
+  .panel-book-btn {
+    min-height: 54px;
+    font-size: 15px;
+  }
+
+  .car-seo-content {
+    margin-top: 30px;
+    padding: 20px 16px;
+    border-radius: 13px;
+  }
+
+  .car-seo-content h2 {
+    font-size: 21px;
+  }
+
+  .car-seo-content p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 360px) {
+  .car-detail-page {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .car-detail-title-row h1 {
+    font-size: 23px;
+  }
+
+  .car-detail-rating-box {
+    padding: 7px 9px;
+  }
+
+  .car-spec-grid {
+    gap: 7px;
+  }
+
+  .spec-item {
+    padding: 8px;
+  }
+
+  .spec-item strong {
+    font-size: 12px;
+  }
+
+  .trip-card,
+  .panel-card {
+    padding: 13px;
+  }
+
+  .date-time-row {
+    gap: 7px;
+  }
+
+  .panel-total strong {
+    font-size: 19px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+.car-detail-page button:focus-visible,
+.car-detail-page input:focus-visible,
+.car-detail-page select:focus-visible {
+  outline: 3px solid rgba(244, 121, 30, .35);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .car-detail-page *,
+  .car-detail-page *::before,
+  .car-detail-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
