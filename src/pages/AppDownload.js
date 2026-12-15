@@ -9,7 +9,7 @@ import "./AppDownload.css";
  * are published on Google Play and Apple App Store.
  */
 const PLAY_STORE_URL =
-  "https://play.google.com/store/apps";
+  "https://play.google.com/store/apps/details?id=com.rentocar.apps";
 
 const APP_STORE_URL =
   "https://apps.apple.com";
